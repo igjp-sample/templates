@@ -32,6 +32,19 @@ npm ci
 npm run dev
 ```
 
+## Create a new Ignite UI for React on Next.js project
+
+| Included component | Command                                               |
+| ------------------ | ----------------------------------------------------- |
+| IgrGrid            | `npx degit igjp-sample/templates/nextjs/grid`          |
+
+Once you have completed the previous steps, you can restore packages and run the project by executing the following commands.
+
+```bash
+npm ci
+npm run dev
+```
+
 ## Create a new Ignite UI for Angular project
 
 | Included component | Command                                            |

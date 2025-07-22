@@ -1,3 +1,6 @@
+2025-07-22
+- Add a new template for Next.js
+
 2025-06-12
 - Angular: Update templates for Angular v.20
 - React: Update templates for React v.19
