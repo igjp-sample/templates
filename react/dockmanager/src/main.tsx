@@ -1,8 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
-import { defineCustomElements } from "@infragistics/igniteui-dockmanager/loader";
-import type { IgcDockManagerComponent } from "@infragistics/igniteui-dockmanager";
+import { defineComponents, IgcDockManagerComponent } from "@infragistics/igniteui-dockmanager";
 
 declare module "react" {
   interface CSSProperties {
@@ -21,7 +20,7 @@ declare module "react/jsx-runtime" {
   }
 }
 
-defineCustomElements();
+defineComponents(IgcDockManagerComponent);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -1,4 +1,5 @@
-import { IgrCategoryChart } from "@infragistics/igniteui-react-charts";
+import { useState } from "react";
+import { IgrCategoryChart, IgrLegend } from "@infragistics/igniteui-react-charts";
 
 const sampleData = [
   { year: "2009", europe: 496, china: 300, america: 120 },
@@ -16,8 +17,11 @@ const sampleData = [
 ];
 
 export const App = () => {
+  const [legend, setLegend] = useState<IgrLegend | null>(null);
+
   return (
     <div style={{ maxWidth: 600, padding: 24, margin: "auto", display: "flex", flexDirection: "column", gap: 24 }}>
+      <IgrLegend ref={setLegend} orientation="Horizontal" />
       <IgrCategoryChart
         width="100%"
         height="400px"
@@ -26,6 +30,7 @@ export const App = () => {
         includedProperties={["year", "europe", "china", "america"]}
         yAxisTitle="TWh"
         computedPlotAreaMarginMode="Series"
+        legend={legend ?? undefined}
       ></IgrCategoryChart>
     </div>
   );
