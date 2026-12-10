@@ -1,9 +1,7 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { App } from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App.tsx";
 import { IgrCategoryChartModule, IgrLegendModule } from "@infragistics/igniteui-react-charts";
-
-[IgrCategoryChartModule, IgrLegendModule].forEach((module) => module.register());
 
 declare module "react" {
   interface CSSProperties {
@@ -11,8 +9,10 @@ declare module "react" {
   }
 }
 
-createRoot(document.getElementById('root')!).render(
+[IgrCategoryChartModule, IgrLegendModule].forEach((module) => module.register());
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
-  </StrictMode>,
-)
+  </StrictMode>
+);

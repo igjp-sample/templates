@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@infragistics/igniteui-react-grids": "latest"
+  }
+}

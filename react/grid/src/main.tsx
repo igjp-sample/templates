@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
-
 import "@infragistics/igniteui-react-grids/grids/themes/light/bootstrap.css";
 
 declare module "react" {
