@@ -2,9 +2,14 @@ import "./style.css";
 import "igniteui-webcomponents/themes/light/bootstrap.css";
 
 import { ModuleManager } from "@infragistics/igniteui-webcomponents-core";
-import { IgcCategoryChartComponent, IgcCategoryChartModule } from "@infragistics/igniteui-webcomponents-charts";
+import {
+  IgcCategoryChartComponent,
+  IgcCategoryChartModule,
+  IgcLegendComponent,
+  IgcLegendModule,
+} from "@infragistics/igniteui-webcomponents-charts";
 
-ModuleManager.register(IgcCategoryChartModule);
+ModuleManager.register(IgcCategoryChartModule, IgcLegendModule);
 
 const sampleData = [
   { year: "2009", europe: 496, china: 300, america: 120 },
@@ -24,3 +29,4 @@ const sampleData = [
 const chart = document.getElementById("chart-1") as IgcCategoryChartComponent;
 chart.dataSource = sampleData;
 chart.includedProperties = ["year", "europe", "china", "america"];
+chart.legend = document.getElementById("legend") as IgcLegendComponent;

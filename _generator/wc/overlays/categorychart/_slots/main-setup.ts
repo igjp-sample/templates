@@ -1,4 +1,4 @@
-ModuleManager.register(IgcCategoryChartModule);
+ModuleManager.register(IgcCategoryChartModule, IgcLegendModule);
 
 const sampleData = [
   { year: "2009", europe: 496, china: 300, america: 120 },
@@ -18,3 +18,4 @@ const sampleData = [
 const chart = document.getElementById("chart-1") as IgcCategoryChartComponent;
 chart.dataSource = sampleData;
 chart.includedProperties = ["year", "europe", "china", "america"];
+chart.legend = document.getElementById("legend") as IgcLegendComponent;
