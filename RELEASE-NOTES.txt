@@ -1,5 +1,8 @@
 2026-12-11
 - React: Update templates for Ignite UI for React v.19.11.1
+- React: Include all official agent skills of Ignite UI for React in the templates
+- WebComponents: Update templates for Ignite UI for WebComponents v.7.5.0
+- WebComponents: Include the official agent skills and the Ignite UI CLI MCP server setting in the templates
 
 2026-12-10
 - WebComponents: Remove unneeded zip files from the DockManager template
