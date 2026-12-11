@@ -44,12 +44,14 @@ npm run dev
 | IgrCategoryChart   | `npx degit igjp-sample/templates/nextjs/categorychart` |
 | IgrDataChart       | `npx degit igjp-sample/templates/nextjs/datachart`     |
 
-Once you have completed the previous steps, you can restore packages and run the project by executing the following commands.
+Once you have completed the previous steps, you can restore packages and run the project by executing the following commands. Then open http://localhost:3000 in your browser.
 
 ```bash
 npm ci
 npm run dev
 ```
+
+Ignite UI for React components run only in the browser. So in these templates, `src/app/page.tsx` loads the component in `src/components/home.tsx` with `next/dynamic` and `ssr: false`. Follow the same pattern when you add Ignite UI components to other pages.
 
 ## Create a new Ignite UI for Angular project
 
@@ -68,10 +70,11 @@ npm run dev
 
 ## Use an older version of a template
 
-Each platform has tags for the Ignite UI versions that the templates used, such as `react/19.11.1` or `ng/21.0`. Add a tag after `#` to get the template as it was at that version.
+Each platform has tags for the Ignite UI versions that the templates used, such as `react/19.11.1`, `nextjs/19.11.1`, `wc/7.5.0`, or `ng/22.3.3`. Add a tag after `#` to get the template as it was at that version.
 
 ```bash
 npx degit igjp-sample/templates/react/grid#react/19.11.1
+npx degit igjp-sample/templates/nextjs/grid#nextjs/19.11.1
 ```
 
 See the [tags page](https://github.com/igjp-sample/templates/tags) for all tags.
