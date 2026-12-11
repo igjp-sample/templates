@@ -10,7 +10,9 @@ type PackageJson = { scripts?: Record<string, string>; dependencies?: Deps; devD
 const generatorDir = import.meta.dirname;
 const repoRoot = resolve(generatorDir, "..");
 const slotPattern = /^\s*(?:\/\/|<!--)\s*@slot:([\w-]+)\s*(?:-->)?\s*$/;
-const slotTargetExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".css"]);
+// Ignite UI packages skip the npm min-release-age wait, even when the user's .npmrc lacks this.
+const releaseAgeExcludes = ["@infragistics/*", "@igniteui/*", "igniteui-*"];
+const slotTargetExtensions =new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".css"]);
 
 const run = (command: string, args: string[], cwd: string) =>
   new Promise<void>((resolvePromise, reject) => {
@@ -111,7 +113,7 @@ const generate = async (platform: string, template: string, build: boolean) => {
   const packageJson: PackageJson = { ...basePackage, dependencies: deps.pinned, devDependencies: devDeps.pinned };
   await writeFile(join(outDir, "package.json"), JSON.stringify(packageJson, null, 2) + "\n");
 
-  const npmInstall = ["install", "--no-audit", "--no-fund"];
+  const npmInstall = ["install", "--no-audit", "--no-fund", ...releaseAgeExcludes.map((p) => `"--min-release-age-exclude=${p}"`)];
   await run("npm", npmInstall, outDir);
   // "^" is the default prefix; passing it would also break, because cmd.exe treats "^" as its escape character.
   const installLatest = async (specs: string[], flags: string[]) => {
