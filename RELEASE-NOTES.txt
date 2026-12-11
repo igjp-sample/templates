@@ -1,3 +1,16 @@
+2026-12-11
+- React: Update templates for Ignite UI for React v.19.11.1
+
+2026-12-10
+- WebComponents: Remove unneeded zip files from the DockManager template
+
+2026-09-07
+- WebComponents: Update the DockManager template for Dock Manager v.2.0.0
+
+2026-07-15
+- React: Update templates for Ignite UI for React v.19.8
+- React: Add a new template for a data chart component
+
 2025-12-22
 - Angular: Update templates for Angular v.21
 
