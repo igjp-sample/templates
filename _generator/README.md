@@ -22,7 +22,7 @@ npm picks the versions, not the script. So your npm settings, such as `min-relea
 
 ## Run
 
-The platforms are `react` (Ignite UI for React), `wc` (Ignite UI for Web Components), and `ng` (Ignite UI for Angular).
+The platforms are `react` (Ignite UI for React), `nextjs` (Ignite UI for React on Next.js), `wc` (Ignite UI for Web Components), and `ng` (Ignite UI for Angular).
 
 ```bash
 cd _generator
@@ -41,6 +41,18 @@ A slot line keeps its indentation. The script adds the same indentation to every
 2. Compare the result with `<platform>/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `vite.config.ts`, and `.mcp.json`.
 3. Run `node generate.ts <platform> --build`.
 4. Open each template with `npm run dev` and check that it works.
+
+## Follow a new Next.js version
+
+The Next.js base comes from this command. It keeps the config files, `AGENTS.md`, and `eslint.config.mjs`, and drops the demo page, the demo CSS, the Google fonts, and the images in `public/`.
+
+```bash
+npx create-next-app@latest <name> --ts --app --src-dir --no-tailwind --eslint --react-compiler --import-alias "@/*" --use-npm --disable-git
+```
+
+Run it in a temporary folder, compare the result with `nextjs/base`, and bring the changes into the base. Keep the Ignite UI parts. Those are `src/app/page.tsx` (it loads `src/components/home.tsx` with `ssr: false`, because Ignite UI runs only in the browser), `src/ig-size.d.ts`, the body classes in `src/app/layout.tsx`, and `.mcp.json`.
+
+The samples in `nextjs/overlays/*/src/components/home.tsx` are the same as the React samples in `react/overlays`. When you change a sample, change both.
 
 ## Follow a new Angular version
 

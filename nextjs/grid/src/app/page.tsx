@@ -1,9 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
 
-const Page = dynamic(() => import("../components/home"), {
-  ssr: false,
-  loading: () => <div>Loading...</div>,
-});
+// Ignite UI components run only in the browser, so skip server-side rendering.
+const Home = dynamic(() => import("@/components/home"), { ssr: false });
 
-export default Page;
+export default function Page() {
+  return <Home />;
+}

@@ -1,6 +1,6 @@
 "use client";
-import styles from "./home.module.css";
-import { IgrGrid, IgrColumn } from "@infragistics/igniteui-react-grids";
+import "@infragistics/igniteui-react-grids/grids/themes/light/bootstrap.css";
+import { IgrColumn, IgrGrid } from "@infragistics/igniteui-react-grids";
 
 const sampleData = [
   { id: 1, name: "John", country: "USA", age: 37 },
@@ -11,7 +11,7 @@ const sampleData = [
 
 const Home = () => {
   return (
-    <div className={styles.page}>
+    <div style={{ maxWidth: 600, padding: 24, margin: "auto", display: "flex", flexDirection: "column", gap: 24 }}>
       <IgrGrid data={sampleData} primaryKey="id" width="100%" height="300px" style={{ "--ig-size": "var(--ig-size-small)" }}>
         <IgrColumn field="name" header="Name" />
         <IgrColumn field="country" header="Country" />
@@ -20,4 +20,5 @@ const Home = () => {
     </div>
   );
 };
+
 export default Home;
