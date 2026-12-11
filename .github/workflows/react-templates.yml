@@ -32,7 +32,9 @@ jobs:
       - name: Authenticate to the Infragistics npm feed
         env:
           NPM_AUTH: ${{ secrets.ACCESSTOKEN_FOR_NPM }}
-        run: echo "//packages.infragistics.com/npm/js-licensed/:_auth=${NPM_AUTH}" >> ~/.npmrc
+        run: |
+          echo "@infragistics:registry=https://packages.infragistics.com/npm/js-licensed/" >> ~/.npmrc
+          echo "//packages.infragistics.com/npm/js-licensed/:_auth=${NPM_AUTH}" >> ~/.npmrc
 
       - run: npm ci
       - run: npm run lint
