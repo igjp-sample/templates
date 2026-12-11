@@ -30,7 +30,9 @@ jobs:
 
       # The lock files resolve @infragistics packages from the licensed Infragistics feed.
       - name: Authenticate to the Infragistics npm feed
-        run: echo "//packages.infragistics.com/npm/js-licensed/:_auth=${{ secrets.INFRAGISTICS_NPM_AUTH }}" >> ~/.npmrc
+        env:
+          NPM_AUTH: ${{ secrets.ACCESSTOKEN_FOR_NPM }}
+        run: echo "//packages.infragistics.com/npm/js-licensed/:_auth=${NPM_AUTH}" >> ~/.npmrc
 
       - run: npm ci
       - run: npm run lint
