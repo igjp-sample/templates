@@ -18,7 +18,7 @@ The script writes the result to `<platform>/<template>/` at the repository root.
 
 In the base or overlay `package.json`, the value `"latest"` means the latest version at generation time, saved with `^`. The value `"~latest"` saves it with `~`. Any other value is kept as it is.
 
-npm picks the versions, not the script. So your npm settings, such as `min-release-age`, apply. The lock files also keep the registry URL that your npm settings use for `@infragistics` packages.
+npm picks the versions, not the script. So your npm settings, such as `min-release-age`, apply. The only exception is Ignite UI packages (`@infragistics/*`, `@igniteui/*`, and `igniteui-*`). The script always lets them skip the `min-release-age` wait. The lock files also keep the registry URL that your npm settings use for `@infragistics` packages.
 
 ## Run
 
