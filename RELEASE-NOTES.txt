@@ -6,6 +6,9 @@
 - Angular: Update templates for Angular v.22 and Ignite UI for Angular v.22.3.3
 - Angular: Include the official agent skills and the Ignite UI CLI MCP server setting in the templates
 - Angular: Remove the Angular CLI analytics ID from the DockManager template
+- Next.js: Rebuild the templates for Next.js v.16.5 and Ignite UI for React v.19.11.1
+- Next.js: Add the empty, DockManager, Spreadsheet, CategoryChart, and DataChart templates, the same as the React templates
+- Next.js: Include the official agent skills and the Ignite UI CLI MCP server setting in the templates
 
 2026-12-10
 - WebComponents: Remove unneeded zip files from the DockManager template
