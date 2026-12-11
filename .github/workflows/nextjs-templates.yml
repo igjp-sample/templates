@@ -1,0 +1,41 @@
+name: Build Next.js templates
+
+on:
+  push:
+    paths:
+      - "nextjs/**"
+      - ".github/workflows/nextjs-templates.yml"
+  pull_request:
+    paths:
+      - "nextjs/**"
+      - ".github/workflows/nextjs-templates.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [empty, grid, dockmanager, spreadsheet, categorychart, datachart]
+    defaults:
+      run:
+        working-directory: nextjs/${{ matrix.template }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # The lock files resolve @infragistics packages from the licensed Infragistics feed.
+      - name: Authenticate to the Infragistics npm feed
+        env:
+          NPM_AUTH: ${{ secrets.ACCESSTOKEN_FOR_NPM }}
+        run: |
+          echo "@infragistics:registry=https://packages.infragistics.com/npm/js-licensed/" >> ~/.npmrc
+          echo "//packages.infragistics.com/npm/js-licensed/:_auth=${NPM_AUTH}" >> ~/.npmrc
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
