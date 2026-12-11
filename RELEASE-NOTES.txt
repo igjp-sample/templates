@@ -3,6 +3,9 @@
 - React: Include all official agent skills of Ignite UI for React in the templates
 - WebComponents: Update templates for Ignite UI for WebComponents v.7.5.0
 - WebComponents: Include the official agent skills and the Ignite UI CLI MCP server setting in the templates
+- Angular: Update templates for Angular v.22 and Ignite UI for Angular v.22.3.3
+- Angular: Include the official agent skills and the Ignite UI CLI MCP server setting in the templates
+- Angular: Remove the Angular CLI analytics ID from the DockManager template
 
 2026-12-10
 - WebComponents: Remove unneeded zip files from the DockManager template
