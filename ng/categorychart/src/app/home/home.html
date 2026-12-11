@@ -1,0 +1,13 @@
+<div style="max-width: 600px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+  <igx-legend #legend orientation="Horizontal"></igx-legend>
+  <igx-category-chart
+    width="100%"
+    height="400px"
+    chartType="Line"
+    [dataSource]="sampleData"
+    [includedProperties]="['year', 'europe', 'china', 'america']"
+    yAxisTitle="TWh"
+    computedPlotAreaMarginMode="Series"
+    [legend]="legend"
+  ></igx-category-chart>
+</div>

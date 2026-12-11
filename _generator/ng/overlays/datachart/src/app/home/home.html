@@ -1,0 +1,11 @@
+<div style="max-width: 600px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+  <igx-legend #legend orientation="Horizontal"></igx-legend>
+  <igx-data-chart width="100%" height="400px" [dataSource]="sampleData" [legend]="legend" computedPlotAreaMarginMode="Series">
+    <igx-category-x-axis #xAxis name="xAxis" label="year"></igx-category-x-axis>
+    <igx-numeric-y-axis #yAxis name="yAxis" title="TWh"></igx-numeric-y-axis>
+    <igx-line-series name="europeSeries" title="Europe" [xAxis]="xAxis" [yAxis]="yAxis" valueMemberPath="europe"></igx-line-series>
+    <igx-line-series name="chinaSeries" title="China" [xAxis]="xAxis" [yAxis]="yAxis" valueMemberPath="china"></igx-line-series>
+    <igx-line-series name="americaSeries" title="America" [xAxis]="xAxis" [yAxis]="yAxis" valueMemberPath="america"></igx-line-series>
+    <igx-data-tool-tip-layer name="tooltips"></igx-data-tool-tip-layer>
+  </igx-data-chart>
+</div>

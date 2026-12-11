@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "igniteui-angular-core": "latest",
+    "igniteui-angular-excel": "latest",
+    "igniteui-angular-spreadsheet": "latest"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "igniteui-webcomponents": "latest",
+    "@infragistics/igniteui-webcomponents-core": "latest",
+    "@infragistics/igniteui-webcomponents-charts": "latest"
+  }
+}

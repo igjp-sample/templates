@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [empty, grid, dockmanager]
+        template: [empty, grid, dockmanager, spreadsheet, categorychart, datachart]
     defaults:
       run:
         working-directory: ng/${{ matrix.template }}

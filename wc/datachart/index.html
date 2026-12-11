@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="wc.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ignite UI for WebComponents App</title>
+  </head>
+  <body class="ig-typography ig-scroll">
+    <div style="max-width: 600px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+      <igc-legend id="legend" orientation="Horizontal"></igc-legend>
+      <igc-data-chart id="chart" width="100%" height="400px" computed-plot-area-margin-mode="Series">
+        <igc-category-x-axis name="xAxis" label="year"></igc-category-x-axis>
+        <igc-numeric-y-axis name="yAxis" title="TWh"></igc-numeric-y-axis>
+        <igc-line-series name="europeSeries" title="Europe" x-axis-name="xAxis" y-axis-name="yAxis" value-member-path="europe"></igc-line-series>
+        <igc-line-series name="chinaSeries" title="China" x-axis-name="xAxis" y-axis-name="yAxis" value-member-path="china"></igc-line-series>
+        <igc-line-series name="americaSeries" title="America" x-axis-name="xAxis" y-axis-name="yAxis" value-member-path="america"></igc-line-series>
+        <igc-data-tool-tip-layer name="tooltips"></igc-data-tool-tip-layer>
+      </igc-data-chart>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

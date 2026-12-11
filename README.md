@@ -7,6 +7,7 @@
 | IgcDockManager     | `npx degit igjp-sample/templates/wc/dockmanager`   |
 | IgcSpreadsheet     | `npx degit igjp-sample/templates/wc/spreadsheet`   |
 | IgcCategoryChart   | `npx degit igjp-sample/templates/wc/categorychart` |
+| IgcDataChart       | `npx degit igjp-sample/templates/wc/datachart`     |
 
 Once you have completed the previous steps, you can restore packages and run the project by executing the following commands.
 
@@ -60,6 +61,9 @@ Ignite UI for React components run only in the browser. So in these templates, `
 | (no components)    | `npx degit igjp-sample/templates/ng/empty`         |
 | IgxGrid            | `npx degit igjp-sample/templates/ng/grid`          |
 | IgcDockManager     | `npx degit igjp-sample/templates/ng/dockmanager`   |
+| IgxSpreadsheet     | `npx degit igjp-sample/templates/ng/spreadsheet`   |
+| IgxCategoryChart   | `npx degit igjp-sample/templates/ng/categorychart` |
+| IgxDataChart       | `npx degit igjp-sample/templates/ng/datachart`     |
 
 Once you have completed the previous steps, you can restore packages and run the project by executing the following commands.
 

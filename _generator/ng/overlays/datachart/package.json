@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "igniteui-angular-charts": "latest",
+    "igniteui-angular-core": "latest"
+  }
+}
