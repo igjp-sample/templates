@@ -70,7 +70,8 @@ const fillSlots = (text: string, slots: Map<string, string>) => {
     }
     const content = slots.get(slotName);
     if (content !== undefined) {
-      result.push(...content.split(/\r?\n/));
+      const indent = /^\s*/.exec(lines[i])![0];
+      result.push(...content.split(/\r?\n/).map((line) => (line === "" ? line : indent + line)));
       slots.delete(slotName);
     } else if (result.at(-1) === "" && lines[i + 1] === "") {
       // Drop one of the blank lines that surrounded the empty slot.
