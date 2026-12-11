@@ -3,7 +3,6 @@ description: 'Covers theming Ignite UI for React with CSS custom properties: bra
 license: MIT
 metadata:
     github-path: skills/igniteui-react-customize-theme
-    github-pinned: 19.11.1
     github-ref: refs/tags/19.11.1
     github-repo: https://github.com/IgniteUI/igniteui-react
     github-repo-id: "188265063"

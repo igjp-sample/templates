@@ -3,7 +3,6 @@ description: 'Migrate step by step from igniteui-grid-lite (IgcGridLite, igc-gri
 license: MIT
 metadata:
     github-path: skills/igniteui-wc-migrate-grid-lite-to-premium
-    github-pinned: 7.5.0
     github-ref: refs/tags/7.5.0
     github-repo: https://github.com/IgniteUI/igniteui-webcomponents
     github-repo-id: "366715251"

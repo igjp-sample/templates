@@ -3,7 +3,6 @@ description: 'Covers building a React view from a design image (screenshot, mock
 license: MIT
 metadata:
     github-path: skills/igniteui-react-generate-from-image-design
-    github-pinned: 19.11.1
     github-ref: refs/tags/19.11.1
     github-repo: https://github.com/IgniteUI/igniteui-react
     github-repo-id: "188265063"

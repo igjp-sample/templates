@@ -3,7 +3,6 @@ description: 'Covers choosing, installing, and using Ignite UI for React (Igr*) 
 license: MIT
 metadata:
     github-path: skills/igniteui-react-components
-    github-pinned: 19.11.1
     github-ref: refs/tags/19.11.1
     github-repo: https://github.com/IgniteUI/igniteui-react
     github-repo-id: "188265063"

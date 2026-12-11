@@ -38,15 +38,10 @@ A slot line keeps its indentation. The script adds the same indentation to every
 ## Follow a new Vite version
 
 1. Run `npm create vite@latest` in a temporary folder. Use the `react-ts` template for `react`, and the `vanilla-ts` template for `wc`.
-2. Compare the result with `<platform>/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `vite.config.ts`, `.mcp.json`, and the agent skills.
+2. Compare the result with `<platform>/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `vite.config.ts`, and `.mcp.json`.
 3. Run `node generate.ts <platform> --build`.
 4. Open each template with `npm run dev` and check that it works.
 
-## Update the agent skills
+## Agent skills
 
-The base of each platform ships the official Ignite UI agent skills in both `.claude/skills/` and `.agents/skills/`. Download them with the GitHub CLI, pinned to the Ignite UI version that the templates use, and copy them into both folders.
-
-```bash
-gh skill install IgniteUI/igniteui-react --all --pin 19.11.1 --dir <temp>/skills
-gh skill install IgniteUI/igniteui-webcomponents --all --pin 7.5.0 --dir <temp>/skills
-```
+Each generated template ships the official Ignite UI agent skills in both `.claude/skills/` and `.agents/skills/`. They are not stored in this folder. On every run, the script downloads all skills from the latest release of the repository in `<platform>/skills.json`, with `gh skill install`. So you need the GitHub CLI, signed in, to run the script.

@@ -3,7 +3,6 @@ description: 'Theme and style Ignite UI Web Components (and igniteui-react) apps
 license: MIT
 metadata:
     github-path: skills/igniteui-wc-customize-component-theme
-    github-pinned: 7.5.0
     github-ref: refs/tags/7.5.0
     github-repo: https://github.com/IgniteUI/igniteui-webcomponents
     github-repo-id: "366715251"

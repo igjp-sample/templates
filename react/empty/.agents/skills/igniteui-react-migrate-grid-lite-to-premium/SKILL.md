@@ -3,7 +3,6 @@ description: 'Covers migrating from Grid Lite (IgrGridLite) to the premium Ignit
 license: MIT
 metadata:
     github-path: skills/igniteui-react-migrate-grid-lite-to-premium
-    github-pinned: 19.11.1
     github-ref: refs/tags/19.11.1
     github-repo: https://github.com/IgniteUI/igniteui-react
     github-repo-id: "188265063"

@@ -1,7 +1,8 @@
 // Usage: node generate.ts <platform> [template...] [--build]
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { extname, join, parse, relative, resolve } from "node:path";
 
 type Deps = Record<string, string>;
@@ -12,7 +13,7 @@ const repoRoot = resolve(generatorDir, "..");
 const slotPattern = /^\s*(?:\/\/|<!--)\s*@slot:([\w-]+)\s*(?:-->)?\s*$/;
 // Ignite UI packages skip the npm min-release-age wait, even when the user's .npmrc lacks this.
 const releaseAgeExcludes = ["@infragistics/*", "@igniteui/*", "igniteui-*"];
-const slotTargetExtensions =new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".css"]);
+const slotTargetExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".html", ".css"]);
 
 const run = (command: string, args: string[], cwd: string) =>
   new Promise<void>((resolvePromise, reject) => {
@@ -81,7 +82,19 @@ const fillSlots = (text: string, slots: Map<string, string>) => {
   return result.join(eol);
 };
 
-const generate = async (platform: string, template: string, build: boolean) => {
+const skillDirs = [".claude/skills", ".agents/skills"];
+
+// Downloads the skills of the latest release once per run, so every generation ships the newest ones.
+const downloadSkills = async (platform: string) => {
+  const configPath = join(generatorDir, platform, "skills.json");
+  if (!existsSync(configPath)) return undefined;
+  const { repository } = await readJson<{ repository: string }>(configPath);
+  const dir = await mkdtemp(join(tmpdir(), "ig-skills-"));
+  await run("gh", ["skill", "install", repository, "--all", "--force", "--dir", `"${dir}"`], repoRoot);
+  return dir;
+};
+
+const generate = async (platform: string, template: string, build: boolean, skillsDir: string | undefined) => {
   const platformDir = join(generatorDir, platform);
   const baseDir = join(platformDir, "base");
   const overlayDir = join(platformDir, "overlays", template);
@@ -98,6 +111,7 @@ const generate = async (platform: string, template: string, build: boolean) => {
   const copyFromOverlay = (src: string) => !["package.json", "_slots"].includes(relative(overlayDir, src));
   await cp(baseDir, outDir, { recursive: true, filter: copyFromBase });
   await cp(overlayDir, outDir, { recursive: true, filter: copyFromOverlay });
+  if (skillsDir) for (const dir of skillDirs) await cp(skillsDir, join(outDir, dir), { recursive: true });
 
   const slots = await readSlots(overlayDir);
   for (const file of await listFiles(outDir)) {
@@ -138,4 +152,9 @@ if (!platform || !existsSync(join(generatorDir, platform, "base"))) {
   process.exit(1);
 }
 const templates = requested.length > 0 ? requested : await readdir(join(generatorDir, platform, "overlays"));
-for (const template of templates) await generate(platform, template, build);
+const skillsDir = await downloadSkills(platform);
+try {
+  for (const template of templates) await generate(platform, template, build, skillsDir);
+} finally {
+  if (skillsDir) await rm(skillsDir, { recursive: true, force: true });
+}

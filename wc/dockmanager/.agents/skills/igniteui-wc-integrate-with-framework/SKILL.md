@@ -3,7 +3,6 @@ description: 'Install and integrate Ignite UI Web Components packages into React
 license: MIT
 metadata:
     github-path: skills/igniteui-wc-integrate-with-framework
-    github-pinned: 7.5.0
     github-ref: refs/tags/7.5.0
     github-repo: https://github.com/IgniteUI/igniteui-webcomponents
     github-repo-id: "366715251"
