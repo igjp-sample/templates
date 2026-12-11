@@ -22,18 +22,31 @@ npm picks the versions, not the script. So your npm settings, such as `min-relea
 
 ## Run
 
+The platforms are `react` (Ignite UI for React) and `wc` (Ignite UI for Web Components).
+
 ```bash
 cd _generator
 node generate.ts react            # all React templates
 node generate.ts react grid       # only react/grid
-node generate.ts react --build    # also run lint and build in each template
+node generate.ts wc --build       # all Web Components templates, then lint (if any) and build each one
 ```
 
 Node.js 24 runs the TypeScript file directly. Run `npm install` in this folder only when you want `npm run typecheck`.
 
+A slot line keeps its indentation. The script adds the same indentation to every line of the slot content.
+
 ## Follow a new Vite version
 
-1. Run `npm create vite@latest` with the `react-ts` template in a temporary folder.
-2. Compare the result with `react/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `.mcp.json`, and the agent skills.
-3. Run `node generate.ts react --build`.
+1. Run `npm create vite@latest` in a temporary folder. Use the `react-ts` template for `react`, and the `vanilla-ts` template for `wc`.
+2. Compare the result with `<platform>/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `vite.config.ts`, `.mcp.json`, and the agent skills.
+3. Run `node generate.ts <platform> --build`.
 4. Open each template with `npm run dev` and check that it works.
+
+## Update the agent skills
+
+The base of each platform ships the official Ignite UI agent skills in both `.claude/skills/` and `.agents/skills/`. Download them with the GitHub CLI, pinned to the Ignite UI version that the templates use, and copy them into both folders.
+
+```bash
+gh skill install IgniteUI/igniteui-react --all --pin 19.11.1 --dir <temp>/skills
+gh skill install IgniteUI/igniteui-webcomponents --all --pin 7.5.0 --dir <temp>/skills
+```

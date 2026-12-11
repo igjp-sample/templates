@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "igniteui-webcomponents": "latest",
+    "@infragistics/igniteui-webcomponents-core": "latest",
+    "@infragistics/igniteui-webcomponents-excel": "latest",
+    "@infragistics/igniteui-webcomponents-spreadsheet": "latest"
+  }
+}
