@@ -1,6 +1,13 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { IgcDockManagerLayout, IgcDockManagerPaneType, IgcSplitPaneOrientation } from '@infragistics/igniteui-dockmanager';
+import {
+  defineComponents,
+  IgcDockManagerComponent,
+  IgcDockManagerLayout,
+  IgcDockManagerPaneType,
+  IgcSplitPaneOrientation,
+} from '@infragistics/igniteui-dockmanager';
 
+defineComponents(IgcDockManagerComponent);
 
 @Component({
   selector: 'app-home',

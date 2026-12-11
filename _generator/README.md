@@ -22,7 +22,7 @@ npm picks the versions, not the script. So your npm settings, such as `min-relea
 
 ## Run
 
-The platforms are `react` (Ignite UI for React) and `wc` (Ignite UI for Web Components).
+The platforms are `react` (Ignite UI for React), `wc` (Ignite UI for Web Components), and `ng` (Ignite UI for Angular).
 
 ```bash
 cd _generator
@@ -41,6 +41,16 @@ A slot line keeps its indentation. The script adds the same indentation to every
 2. Compare the result with `<platform>/base`, and bring the changes into the base. Keep the Ignite UI parts, such as the slot lines, the `--ig-size` type, the body classes, `vite.config.ts`, and `.mcp.json`.
 3. Run `node generate.ts <platform> --build`.
 4. Open each template with `npm run dev` and check that it works.
+
+## Follow a new Angular version
+
+The Angular base does not use `"latest"` for the `@angular/*` packages and TypeScript. All `@angular/*` packages must have the same version, and Angular supports only one TypeScript minor version. So the base pins them, for example `"^22.0.0"` and `"~6.0.2"`. Change them by hand when a new major version of Angular comes out.
+
+1. In a temporary folder, create a new project with the latest Angular CLI (`npx @angular/cli@latest new`). If you want, also create one with the latest Ignite UI CLI (`npx igniteui-cli@latest new -f angular -t igx-ts --template empty`).
+2. Compare them with `ng/base`, and bring the changes into the base. `ng update` does not do this. It runs only the migrations for breaking changes, and it does not make an old project match the new `ng new` defaults.
+3. Update the pinned versions in `ng/base/package.json`.
+4. Run `node generate.ts ng --build`. If the sample code in an overlay does not build, fix the overlay. You can run `ng update` in one generated template to see how its migrations change the code.
+5. Check each template with `npm run dev`.
 
 ## Agent skills
 
